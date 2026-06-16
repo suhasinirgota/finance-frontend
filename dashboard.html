@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker — Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h2>💰 FinTrack</h2>
+        <div class="navbar-right">
+            <span class="user-name" id="user-name">Loading...</span>
+            <button class="btn btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main">
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card">
+                <div class="card-icon">💚</div>
+                <div class="card-label">Total Income</div>
+                <div class="card-amount income" id="total-income">₹0</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">❤️</div>
+                <div class="card-label">Total Expenses</div>
+                <div class="card-amount expense" id="total-expense">₹0</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">💜</div>
+                <div class="card-label">Balance</div>
+                <div class="card-amount balance" id="balance">₹0</div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+
+            <!-- Transaction List -->
+            <div class="transaction-list">
+                <div class="section-header">
+                    <h3>Transactions</h3>
+                    <div class="filter-btns">
+                        <button class="filter-btn active" onclick="filterTransactions('all', this)">All</button>
+                        <button class="filter-btn" onclick="filterTransactions('income', this)">Income</button>
+                        <button class="filter-btn" onclick="filterTransactions('expense', this)">Expense</button>
+                    </div>
+                </div>
+                <div id="transaction-list">
+                    <div class="loading">Loading transactions...</div>
+                </div>
+            </div>
+
+            <!-- Add Transaction -->
+            <div class="add-transaction">
+                <h3>Add Transaction</h3>
+
+                <div id="add-error" class="error-msg"></div>
+                <div id="add-success" class="success-msg"></div>
+
+                <div class="type-toggle">
+                    <button class="type-btn income active" id="type-income" onclick="setType('income')">
+                        ↑ Income
+                    </button>
+                    <button class="type-btn expense" id="type-expense" onclick="setType('expense')">
+                        ↓ Expense
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="tx-title" placeholder="e.g. Monthly Salary">
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="tx-amount" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="tx-date">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="tx-category">
+                        <option value="">Select category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Note (optional)</label>
+                    <input type="text" id="tx-note" placeholder="Any note...">
+                </div>
+                <button class="btn btn-submit" onclick="addTransaction()">Add Transaction</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
